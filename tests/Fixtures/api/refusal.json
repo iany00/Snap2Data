@@ -1,0 +1,18 @@
+{
+  "id": "msg_01Test",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-5-5",
+  "content": [],
+  "stop_reason": "refusal",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 2612,
+    "output_tokens": 0
+  },
+  "stop_details": {
+    "type": "refusal",
+    "category": null,
+    "explanation": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "msg_01Test",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "sig"
+    },
+    {
+      "type": "text",
+      "text": "{\"merchant\": \"Corner Grocer\", \"date\": \"2026-11-03\", \"currency\": \"EUR\", \"prices_include_vat\": true, \"lines\": [{\"description\": \"Apples\", \"quantity\": \"0.456\", \"unit_price\": \"3.20\", \"line_total\": \"1.46\", \"kind\": \"product\"}], \"vat_rates\": [], \"vat_total\": null, \"total\": \"1.46\", \"unreadable_fields\": []}"
+    }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 2612,
+    "output_tokens": 731
+  }
+}

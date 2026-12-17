@@ -1,0 +1,18 @@
+{
+  "id": "msg_01Test",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-haiku-5-5",
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"merchant\": \"Corner"
+    }
+  ],
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 2612,
+    "output_tokens": 4096
+  }
+}
