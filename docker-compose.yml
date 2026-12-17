@@ -1,0 +1,52 @@
+# Local run and the Hetzner deployment. Copy .env.example to .env first and
+# set APP_KEY (php artisan key:generate --show) and ANTHROPIC_API_KEY.
+#
+# The values under `environment` win over .env: the containers always run in
+# production mode, whatever .env.example says for local development.
+x-production: &production
+  APP_ENV: production
+  APP_DEBUG: "false"
+  LOG_CHANNEL: stderr
+  REDIS_HOST: redis
+  # The app is published on 127.0.0.1 only, so the only client that can reach
+  # it is the reverse proxy on this host (TLS). Trust its X-Forwarded-* headers.
+  TRUSTED_PROXIES: "*"
+
+services:
+  web:
+    build: { context: ., target: app }
+    image: snap2data
+    env_file: ${ENV_FILE:-.env}
+    environment:
+      <<: *production
+      APP_URL: ${APP_URL:-http://localhost:8080}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - database:/app/storage/database
+    depends_on: [redis]
+    restart: unless-stopped
+
+  worker:
+    image: snap2data
+    command: worker
+    env_file: ${ENV_FILE:-.env}
+    environment:
+      <<: *production
+    volumes:
+      - database:/app/storage/database
+    depends_on: [redis, web]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # Job state and images are short-lived and must not reach the disk: no
+    # persistence. A restart therefore also resets today's budget counter and
+    # the rate limits (the Anthropic console's monthly limit is the backstop).
+    # noeviction: when memory is full, new uploads fail instead of Redis
+    # silently dropping budget or rate-limit keys.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    restart: unless-stopped
+
+volumes:
+  database:
